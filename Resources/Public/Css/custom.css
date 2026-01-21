@@ -1,0 +1,285 @@
+.tx-at-instagram {
+    margin: 20px 0 20px 0;
+}
+.posts-per-column-1 { --columns: 1; }
+.posts-per-column-2 { --columns: 2; }
+.posts-per-column-3 { --columns: 3; }
+.posts-per-column-4 { --columns: 4; }
+.posts-per-column-5 { --columns: 5; }
+.posts-per-column-6 { --columns: 6; }
+
+.tx-at-instagram .instagram-slider .slider-item, .gallery .gallery-item {
+    flex: 0 0 calc(100% / var(--columns));
+    max-width: calc(100% / var(--columns));
+}
+
+/* Outer item – no padding */
+.tx-at-instagram .slider-item {
+    box-sizing: border-box;
+}
+
+/* Inner card handles spacing */
+.tx-at-instagram .slider-card {
+    position: relative;
+    padding: 8px;
+}
+
+/* Image & caption stay inside card */
+.tx-at-instagram .slider-card img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+/* Caption overlay */
+.tx-at-instagram .slider-card .caption {
+    position: absolute;
+    inset: 8px; /* SAME as padding */
+    background: rgba(0, 0, 0, 0.55);
+    border-radius: 8px;
+}
+
+/* =========================
+   Shared Wrapper Styles
+========================= */
+
+.tx-at-instagram .instagram-slider,
+.tx-at-instagram .gallery {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.tx-at-instagram .slider-container,
+.tx-at-instagram .gallery-container {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* =========================
+   Track Layouts
+========================= */
+
+/* Slider (display_type = 3) → single row */
+.tx-at-instagram .instagram-slider .slider-track {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+/* Gallery (display_type = 1 & 2) → multi row */
+.tx-at-instagram .gallery .gallery-track {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* =========================
+   Item Card (USED BY ALL)
+========================= */
+
+.tx-at-instagram .slider-item {
+    box-sizing: border-box;
+    padding: 8px;
+}
+
+.tx-at-instagram .slider-image,
+.tx-at-instagram .gallery-image {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+
+/* =========================
+   Slider Controls (ONLY type 3)
+========================= */
+
+.tx-at-instagram .instagram-slider .slider-control {
+    position: absolute;
+    top: 50%;
+    background: rgba(0, 0, 0, 0.7);
+    border: none;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.tx-at-instagram .instagram-slider .slider-prev { left: 10px; }
+.tx-at-instagram .instagram-slider .slider-next { right: 10px; }
+
+.tx-at-instagram .slider-arrow {
+    border: none;
+    width: auto;
+    height: auto;
+}
+.tx-at-instagram .slider-arrow::before {
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1;
+    font-family: Arial, sans-serif;
+}
+
+.tx-at-instagram .slider-arrow-left::before {
+    content: "\276E";
+}
+
+.tx-at-instagram .slider-arrow-right::before {
+    content: "\276F";
+}
+
+/* =========================
+   Caption Overlay on Hover
+========================= */
+
+/* Ensure positioning context */
+.tx-at-instagram .slider-item,
+.tx-at-instagram .gallery-item {
+    position: relative;
+}
+
+/* Caption hidden by default */
+.tx-at-instagram .caption {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55); /* light black overlay */
+    color: #fff;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.4;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    border-radius: 8px;
+    word-wrap: anywhere;
+}
+
+/* Show caption on hover */
+.tx-at-instagram .slider-item:hover .caption,
+.tx-at-instagram .gallery-item:hover .caption {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* =========================
+   No Instagram Posts
+========================= */
+
+.tx-at-instagram .no-posts {
+    margin: 30px auto;
+    padding: 20px 24px;
+    max-width: 640px;
+    background: #0a3968;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Optional icon (pure CSS) */
+.tx-at-instagram .no-posts::before {
+    content: "⚠";
+    font-size: 22px;
+    line-height: 1;
+    color: #f59e0b;
+}
+
+/* video icon */
+
+.media-wrapper {
+    position: relative;
+}
+
+.video-icon {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 32px;
+    height: 32px;
+    fill: #ffffff;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 50%;
+    padding: 5px;
+    z-index: 2;
+}
+
+.gallery-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* =========================
+   Tablet
+========================= */
+
+@media (max-width: 991px) {
+    .tx-at-instagram .posts-per-column-3 .slider-item,
+    .tx-at-instagram .posts-per-column-4 .slider-item,
+    .tx-at-instagram .posts-per-column-5 .slider-item,
+    .tx-at-instagram .posts-per-column-6 .slider-item {
+        width: 33.333%;
+        flex: 0 0 50%;
+    }
+    .tx-at-instagram .instagram-slider, .gallery {
+        --columns: 3;
+    }
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 767px) {
+    .tx-at-instagram .posts-per-column-2 .slider-item,
+    .tx-at-instagram .posts-per-column-3 .slider-item,
+    .tx-at-instagram .posts-per-column-4 .slider-item,
+    .tx-at-instagram .posts-per-column-5 .slider-item,
+    .tx-at-instagram .posts-per-column-6 .slider-item {
+        width: 100%;
+        flex: 0 0 100%;
+    }
+    .tx-at-instagram .instagram-slider, .gallery {
+        --columns: 2;
+    }
+}
+
+@media (max-width: 575px) {
+    .tx-at-instagram .slider-item {
+        width: 100%;
+        padding: 6px;
+        flex: 0 0 100%;
+    }
+
+    .tx-at-instagram .instagram-slider, .gallery {
+        --columns: 1;
+    }
+
+    .tx-at-instagram .instagram-slider .slider-control {
+        width: 36px;
+        height: 36px;
+    }
+
+    .video-icon {
+        height: 22px;
+        width: 22px;
+    }
+}

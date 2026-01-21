@@ -1,0 +1,13 @@
+mod.wizards.newContentElement.wizardItems.plugins {
+	elements{
+		atinstagram_instagramfeeds{
+			iconIdentifier = ext-at-instagram-icon
+			title = LLL:EXT:at_instagram/Resources/Private/Language/locallang_db.xlf:tx_at_instagram_instagramfeeds.name
+			description = LLL:EXT:at_instagram/Resources/Private/Language/locallang_db.xlf:tx_at_instagram_instagramfeeds.description
+			tt_content_defValues {
+				CType = list
+				list_type = atinstagram_instagramfeeds
+			}
+		}
+	}
+}

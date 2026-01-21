@@ -1,0 +1,35 @@
+{
+    "name": "aashro/at-instagram",
+    "type": "typo3-cms-extension",
+    "description": "The TYPO3 Instagram extension is a straightforward plugin that easily integrates to display your Instagram Feed. It offers clean, customizable, responsive feeds directly from your Instagram account. Showcase galleries, feeds, and photo tiles from multiple Instagram accounts in an appealing format.",
+    "authors": [
+        {
+            "name": "Aashro Tech",
+            "email": "info@aashro.com",
+            "role": "Developer",
+            "homepage": "http://www.aashro.com/"
+        }
+    ],
+    "license": "GPL-2.0-or-later",
+    "require": {
+         "typo3/cms-core": "^12.0 || ^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Aashro\\AtInstagram\\": "Classes"
+        }
+    },
+    "replace": {
+        "typo3-ter/at-instagram": "self.version"
+    },
+    "config": {
+        "vendor-dir": ".Build/vendor",
+        "bin-dir": ".Build/bin"
+    },
+    "extra": {
+        "typo3/cms": {
+            "web-dir": ".Build/public",
+            "extension-key": "at_instagram"
+        }
+    }
+}

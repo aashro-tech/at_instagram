@@ -1,0 +1,43 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+
+    <f:asset.css identifier="identifier123">
+        .ce-table {
+            width: 50%;
+            margin: 6px 0;
+        }
+        .ce-table td {
+            border: 1px solid;
+            padding: 4px 6px;
+        }
+    </f:asset.css>
+
+    <div class="t3js-content-element-preview">
+        <table class="ce-table">
+            <tr>
+                <td><strong> Container CSS class </strong></td>
+                <td>{container_class}</td>
+            </tr>
+            <tr>
+                <td><strong>Post interaction type</strong></td>
+                <td>
+                    <f:switch expression="{display_type}">
+                        <f:case value="1">Open in separate Instagram tab</f:case>
+                        <f:case value="2">Open in Lightbox</f:case>
+                        <f:case value="3">Display posts as slider</f:case>
+                        <f:defaultCase>—</f:defaultCase>
+                    </f:switch>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Number of posts to display</strong></td>
+                <td>{no_of_posts}</td>
+            </tr>
+            <tr>
+                <td><strong>Posts per row</strong></td>
+                <td>{posts_per_column}</td>
+            </tr>
+        </table>
+    </div>
+</html>

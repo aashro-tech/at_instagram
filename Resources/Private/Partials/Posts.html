@@ -1,0 +1,80 @@
+<f:for each="{instamedia}" as="instadata" iteration="i">
+    <f:variable name="instaCaption"><f:format.crop maxCharacters="100" append="...">{instadata.caption}</f:format.crop></f:variable>
+    <div class="gallery-item">
+        <div class="slider-card">
+            <f:if condition="{data.display_type} == 1">
+                <f:then>
+                    <a href="{instadata.permalink}" title="{instaCaption}" target="_blank">
+                        <f:render section="insta-gallery-item" arguments="{_all}" />
+                    </a>
+                </f:then>
+                <f:else>
+                    <f:switch expression="{instadata.media_type}">
+                        <f:case value="CAROUSEL_ALBUM">
+                            <f:for each="{instadata.children.data}" as="carousel" iteration="i">
+                                <f:if condition="{i.isFirst}">
+                                    <f:then>
+                                        <a href='{carousel.media_url}' data-fancybox="fancybox-{instadata.id}" data-caption="{instadata.caption}">
+                                            <div class="media-wrapper">
+                                                <svg class="video-icon" viewBox="0 0 24 24">
+                                                    <path d="M3 7h14v14H3z"></path>
+                                                    <path d="M7 3h14v14h-2V5H7z"></path>
+                                                </svg>
+                                            </div>
+                                            <f:render section="insta-gallery-item" arguments="{_all}" />
+                                        </a>
+                                    </f:then>
+                                    <f:else>
+                                        <a href='{carousel.media_url}' data-fancybox="fancybox-{instadata.id}" data-caption="{instadata.caption}" style="display: none;">{instadata.permalink}</a>
+                                    </f:else>
+                                </f:if>
+                            </f:for>
+                        </f:case>
+                        <f:case value="VIDEO">
+                            <a href='{instadata.media_url}' data-fancybox="fancybox-{instadata.id}" data-caption="{instadata.caption}">
+                                <f:render section="insta-gallery-item" arguments="{_all}" />
+                            </a>
+                        </f:case>
+                        <f:defaultCase>
+                            <a href='{instadata.media_url}' data-fancybox="fancybox-{instadata.id}" data-caption="{instadata.caption}">
+                                <f:render section="insta-gallery-item" arguments="{_all}" />
+                            </a>
+                        </f:defaultCase>
+                    </f:switch>
+                </f:else>
+            </f:if>
+        </div>
+    </div>
+</f:for>
+
+<f:section name="insta-gallery-item">
+    <f:if condition="{instadata.media_type}=='VIDEO'">
+        <f:then>
+            <div class="media-wrapper is-video">
+                <svg class="video-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z"></path>
+                </svg>
+                <img
+                    src="{instadata.thumbnail_url}"
+                    class="gallery-image slider-image"
+                    alt="{instaCaption}"
+                />
+            </div>
+            <f:if condition="{instaCaption}"><div class="caption">{instaCaption}</div></f:if>
+        </f:then>
+        <f:else if="{instadata.media_type} =='CAROUSEL_ALBUM'">
+            <div class="media-wrapper">
+                <svg class="video-icon" viewBox="0 0 24 24">
+                    <path d="M3 7h14v14H3z"></path>
+                    <path d="M7 3h14v14h-2V5H7z"></path>
+                </svg>
+            </div>
+            <img src="{instadata.media_url}" class="gallery-image slider-image" alt="{instaCaption}" />
+            <f:if condition="{instaCaption}"><div class="caption">{instaCaption}</div></f:if>
+        </f:else>
+        <f:else>
+            <img src="{instadata.media_url}" class="gallery-image slider-image" alt="{instaCaption}" />
+            <f:if condition="{instaCaption}"><div class="caption">{instaCaption}</div></f:if>
+        </f:else>
+    </f:if>
+</f:section>

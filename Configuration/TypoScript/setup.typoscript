@@ -1,0 +1,35 @@
+page = PAGE
+page {
+    
+    includeCSS {
+        AtFancyboxCss = EXT:at_instagram/Resources/Public/Css/jquery.fancybox.min.css
+		AtCustomcss = EXT:at_instagram/Resources/Public/Css/custom.css
+	}
+
+    includeJSFooter {
+        checkjQuery = EXT:at_instagram/Resources/Public/Js/jquery-4.0.0.min.js.js
+        checkjQuery.if.isTrue = {$plugin.tx_atinstagram_instagramfeeds.settings.includeJquery}
+        AtFancyboxJs = EXT:at_instagram/Resources/Public/Js/jquery.fancybox.min.js
+    }
+}
+
+tt_content.atinstagram_feeds = FLUIDTEMPLATE
+tt_content.atinstagram_feeds {
+    templateName = Getposts
+    templateRootPaths {
+        10 = {$plugin.tx_atinstagram_instagramfeeds.view.templateRootPath}
+    }
+    partialRootPaths {
+        10 = {$plugin.tx_atinstagram_instagramfeeds.view.partialRootPath}
+    }
+    layoutRootPaths {
+        10 = {$plugin.tx_atinstagram_instagramfeeds.view.layoutRootPath}
+    }
+
+    dataProcessing {
+        10 = Aashro\AtInstagram\DataProcessing\InstagramFeedsProcessor
+        10.settings {
+            graphapi = {$plugin.tx_atinstagram_instagramfeeds.settings.graphapi}
+        }
+    }
+}

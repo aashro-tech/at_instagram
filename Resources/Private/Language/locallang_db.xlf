@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" datatype="plaintext" original="messages" date="2026-01-16T11:30:00" product-name="at_instagram">
+		<header/>
+		<body>
+			<trans-unit id="tx_at_instagram_instagramfeeds.name">
+				<source>Instagram Posts Slider</source>
+			</trans-unit>
+			<trans-unit id="tx_at_instagram_instagramfeeds.description">
+				<source>Show Instagram posts in a grid or slider layout with responsive columns, hover captions, and lightbox support.</source>
+			</trans-unit>
+			<trans-unit id="configuration" xml:space="preserve">
+				<source>API Configuration</source>
+			</trans-unit>
+			<trans-unit id="graphapi" xml:space="preserve">
+				<source>Add Instagram Access Token: Required (To create token: https://developers.facebook.com/docs/instagram-basic-display-api/getting-started)</source>
+			</trans-unit>
+			<trans-unit id="includeJquery" xml:space="preserve">
+				<source>Include jQuery:If the site does not already have it included by default.</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

@@ -1,0 +1,19 @@
+# customsubcategory=100=LLL:EXT:at_instagram/Resources/Private/Language/locallang_db.xlf:configuration
+
+plugin.tx_atinstagram_instagramfeeds {
+    view {
+        # cat=plugin.tx_atinstagram/file; type=string; label=Path to template root (FE)
+        templateRootPath = EXT:at_instagram/Resources/Private/Templates/
+        # cat=plugin.tx_atinstagram/file; type=string; label=Path to template partials (FE)
+        partialRootPath = EXT:at_instagram/Resources/Private/Partials/
+        # cat=plugin.tx_atinstagram/file; type=string; label=Path to template layouts (FE)
+        layoutRootPath = EXT:at_instagram/Resources/Private/Layouts/
+    }
+    settings {
+        # cat=plugin.tx_atinstagram/100/a; type=string; label= LLL:EXT:at_instagram/Resources/Private/Language/locallang_db.xlf:graphapi
+        graphapi = 
+
+        # cat=plugin.tx_atinstagram/100/b; type=boolean; label= LLL:EXT:at_instagram/Resources/Private/Language/locallang_db.xlf:includeJquery
+        includeJquery = 0
+    }
+}

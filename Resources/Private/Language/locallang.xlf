@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" datatype="plaintext" original="messages" date="2026-01-16T11:30:00" product-name="at_instagram">
+		<header/>
+		<body>
+			<trans-unit id="instagram.noapi">
+				<source>Please enter valid Instagram access token at the extension constant.</source>
+			</trans-unit>
+			<trans-unit id="instagram.noinstamedia">
+				<source>API doesn't get any media from Instagram. Make sure you have posted media on Instagram.</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>
