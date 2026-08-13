@@ -17,12 +17,12 @@
         <table class="ce-table">
             <tr>
                 <td><strong> Container CSS class </strong></td>
-                <td>{container_class}</td>
+                <td>{record.container_class}</td>
             </tr>
             <tr>
                 <td><strong>Post interaction type</strong></td>
                 <td>
-                    <f:switch expression="{display_type}">
+                    <f:switch expression="{record.display_type}">
                         <f:case value="1">Open in separate Instagram tab</f:case>
                         <f:case value="2">Open in Lightbox</f:case>
                         <f:case value="3">Display posts as slider</f:case>
@@ -32,11 +32,11 @@
             </tr>
             <tr>
                 <td><strong>Number of posts to display</strong></td>
-                <td>{no_of_posts}</td>
+                <td>{record.no_of_posts}</td>
             </tr>
             <tr>
                 <td><strong>Posts per row</strong></td>
-                <td>{posts_per_column}</td>
+                <td>{record.posts_per_column}</td>
             </tr>
         </table>
     </div>
